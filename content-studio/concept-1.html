@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Content studio concept</title>
+<meta name="claude:search" content="Clickable concept for a white label AI content studio. Each client is a living watermelon cell floating in space, and sparks fire when content goes out. Open a client to see its modules, the logic behind each one, a two week Gantt schedule, approvals and a report. All data is sample data.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Gabarito:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--space:#2b0713;--deep:#1b030b;--pink:#fcb7ce;--red:#ff3363;--green:#1f9f2c;--rind:#0b4a17;--lime:#9ae84f;--cream:#fdf1de;--ink:#2b0713;--fat:"Bagel Fat One","Arial Rounded MT Bold",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;height:100dvh;overflow:hidden;background:radial-gradient(circle at 45% 40%,#4a0d22,var(--space) 45%,var(--deep));color:var(--cream);font:500 17px/1.45 Gabarito,system-ui,sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+h1,h2,h3{font-family:var(--fat);font-weight:400;line-height:1.05;margin:0;text-wrap:balance}p{margin:0}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+header{position:fixed;inset:0 0 auto;display:flex;align-items:center;gap:10px;padding:18px 26px;z-index:3;pointer-events:none}header>*{pointer-events:auto}
+h1{font-size:30px;margin-right:auto}
+.pill{background:var(--pink);color:var(--ink);border-radius:99px;padding:0 18px;font-weight:700}.pill.hot{background:var(--red)}.line{border-radius:99px;padding:0 14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+#nodes button{position:absolute;left:0;top:0;z-index:2;text-align:center;white-space:nowrap;will-change:transform}
+.cell b{font:400 25px/1 var(--fat);display:block}.cell span{font-size:15px;color:var(--pink)}
+.cell{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;border-radius:50%}
+.node{background:var(--cream);color:var(--ink);border-radius:26px 30px 24px 32px;padding:8px 18px;font:400 19px/1.1 var(--fat)}.node small{display:block;font:600 14px/1.2 Gabarito,sans-serif}.node[aria-expanded=true]{background:var(--lime)}
+#log{position:fixed;left:26px;bottom:22px;z-index:2;max-width:min(560px,calc(100vw - 52px));font-size:15px;color:var(--pink)}
+#gantt{position:fixed;left:0;right:0;bottom:0;height:236px;background:var(--pink);color:var(--ink);z-index:3;border-radius:34px 34px 0 0;padding:16px 26px 14px}
+.gs{overflow-x:auto;height:100%}.gi{min-width:720px;position:relative;height:100%;display:grid;grid-template-rows:24px repeat(5,1fr);padding-left:96px}
+.row{position:relative;border-top:2px solid #f59ab9}.row>b{position:absolute;left:-96px;top:50%;translate:0 -50%;font-size:15px}
+.days{display:grid;grid-template-columns:repeat(14,1fr);font-size:14px;font-weight:600}
+.bar{position:absolute;top:50%;translate:0 -50%;height:24px;min-height:0;border-radius:99px;background:var(--cream);padding:0}.bar::before{content:"";position:absolute;inset:-5px 0}
+.bar i{position:absolute;right:0;top:0;width:24px;height:24px;border-radius:50%;background:#e27a9b}.bar.make{background:var(--green)}.bar.sent i{background:var(--rind)}.bar.sent{background:var(--lime)}.bar.held{background:var(--red)}.bar.held i{background:#fff}
+#now{position:absolute;top:18px;bottom:0;width:4px;border-radius:4px;background:var(--ink);pointer-events:none}
+#panel{position:fixed;z-index:4;right:0;top:0;bottom:0;width:min(440px,100vw);background:var(--cream);color:var(--ink);border-radius:60px 0 0 0;padding:34px 34px 28px;overflow-y:auto;overscroll-behavior:contain}
+#panel h2{font-size:36px;padding-right:60px}#panel h3{font-size:21px;margin:26px 0 8px}#panel .x{position:absolute;right:22px;top:26px;width:44px;border-radius:50%;background:var(--pink);font-size:22px}
+.lead{margin-top:10px;font-size:19px;line-height:1.35}ol,ul{margin:0;padding:0;list-style:none}
+.flow li{position:relative;padding:0 0 16px 30px}.flow li::before{content:"";position:absolute;left:3px;top:5px;width:11px;height:15px;background:var(--red);border-radius:50% 50% 50% 50%/70% 70% 35% 35%}.flow li:not(:last-child)::after{content:"";position:absolute;left:7px;top:23px;bottom:1px;width:3px;background:var(--pink)}
+.flow b,.kv b{display:block}.kv li{padding:10px 0;border-top:2px solid var(--pink)}
+.you{background:var(--lime);border-radius:26px;padding:16px 20px;margin-top:20px}.act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.go{background:var(--red);border-radius:99px;padding:0 24px;min-height:50px;font:400 19px/1 var(--fat)}.alt{background:var(--pink);border-radius:99px;padding:0 20px;min-height:50px;font-weight:700}
+.time{display:flex;height:74px;border-radius:24px;overflow:hidden;margin-top:18px}.time span{display:grid;place-content:center;font:400 24px/1 var(--fat)}
+.big{display:flex;gap:26px;margin-top:18px}.big b{display:block;font:400 42px/1 var(--fat)}
+label{font-weight:700;display:block}input[type=text]{width:100%;height:52px;border:3px solid var(--ink);border-radius:99px;background:#fff;padding:0 20px;margin:8px 0 16px}
+.tick{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600}.tick input{width:24px;height:24px;accent-color:var(--green)}
+@media(min-width:761px){.open header,.open #gantt{right:440px}.open #gantt{border-radius:34px 0 0 0}}
+@media(max-width:760px){header{padding:12px 14px;gap:6px;flex-wrap:wrap}h1{font-size:24px;flex:1 0 100%}#panel{top:auto;height:76dvh;width:100%;border-radius:36px 36px 0 0;padding:26px 20px}#gantt{height:210px;padding:12px 14px}#log{left:14px;bottom:14px}.node{font-size:16px;padding:6px 12px}.node small{font-size:13px}.cell b{font-size:20px}}
+</style></head><body>
+<canvas aria-hidden="true"></canvas>
+<header><h1 id="ttl">Content studio</h1><button class="line" id="back" hidden>All clients</button><button class="line" id="how">How it works</button><button class="line" id="pause" aria-pressed="false">Pause</button><button class="pill" id="inbox">Nothing needs you</button></header>
+<main id="nodes"></main>
+<p id="log" role="status">Sample clients and made-up data. A spark means something just went out.</p>
+<section id="gantt" aria-label="Two week schedule" hidden><div class="gs"><div class="gi"></div></div></section>
+<aside id="panel" aria-live="polite" hidden></aside>
+<script>{
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// the container: the same modules for every client. Each one has the same socket: takes, does, sends, asks, learns
+const MOD={
+blog:{n:'Blog',v:'Article',takes:'The week’s idea, the approved facts and what buyers search for.',does:[['Root','finds real questions and sources'],['Pip','writes one strong article in the client’s voice'],['Rind','checks every claim against the approved facts']],sends:'The client’s website, on the day it’s due.',asks:'Only when a claim has no source.',learns:'Which questions bring readers who stay.'},
+video:{n:'Video',v:'Video',takes:'The finished article, plus the client’s footage and look.',does:[['Pip','turns the article into a two minute script'],['Bloom','builds the long cut and three vertical clips'],['Rind','checks faces, captions, sound and brand']],sends:'YouTube first, then clips to the social module.',asks:'Always, until ten videos in a row are approved unchanged.',learns:'Where people stop watching.'},
+mail:{n:'Newsletter',v:'Newsletter',takes:'The week’s article, video and best reply.',does:[['Pip','writes one short letter around a single thought'],['Bloom','lays it out in the client’s template'],['Vine','picks the send time and suppresses unsubscribes']],sends:'The client’s own mailing list.',asks:'Before the first send, and for any offer or discount.',learns:'Which subject lines get opened and answered.'},
+social:{n:'Social',v:'Post',takes:'Everything else the week made.',does:[['Pip','cuts the week into one post a day'],['Bloom','makes the picture or clip'],['Vine','spaces posts out and sends them']],sends:'The channels this client switched on.',asks:'For anything personal, political or about a named person.',learns:'Which first lines earn replies.'}};
+const K=Object.keys(MOD),DAY=['M','T','W','T','F','S','S'];
+const mk=(n,s,idea,mods,o={})=>({n,s,idea,mods,voice:'Warm, plain, a little dry',never:'Invent reviews. Promise dates.',learned:'Posts that open with a question got more replies.',x:0,y:0,r:0,a:0,ph:Math.random()*9,out:0,asked:0,kick:0,...o});
+const C=[mk('Harbour Row','Small hotel','The best hour of a trip is the one you didn’t plan',['blog','video','mail','social']),
+mk('Kiln & Clay','Pottery studio','Buy the mug you’d be sad to break',['blog','mail','social'],{voice:'Quiet, hands-on, funny once a week',learned:'Process photos beat finished pots.'}),
+mk('Northpaw','Dog food','Dogs don’t read labels, so we do',['video','social'],{voice:'Cheerful and exact',learned:'Short clips under 20 seconds were watched to the end.'})];
+// one idea feeds the article, then the video, then the letter, and social carries the rest
+const build=(c,o)=>{c.p=[];for(let w=0;w<2;w++){const add=(m,s,e,ask)=>c.mods.includes(m)&&c.p.push({id:`${m}${w}${e}`,m,s:w*7+s,e:w*7+e+o*.17,ask:!!ask,ok:!ask,sent:0,held:0});
+ add('blog',.2,2.3);add('video',2.4,4.2,w===0||o);add('mail',4.1,4.9,!w&&o===0);[1.4,2.4,3.4,4.5,5.5,6.5].forEach((e,i)=>add('social',e-.8,e,i===4&&o===1))}};
+C.forEach(build);
+let cur=-1,open='',piece=null,now=2.05,paused=matchMedia('(prefers-reduced-motion:reduce)').matches,T=0,last=0;
+const calm=paused,say=t=>$('#log').textContent=t,due=()=>C.flatMap((c,i)=>c.p.filter(p=>p.ask&&!p.ok&&(p.held||p.s<now)).map(p=>({c,i,p})));
+const state=p=>p.sent?'sent':p.held?'held':now>p.s?'make':'plan',WORD={sent:'Sent',held:'Waiting for you',make:'Being made',plan:'Planned'};
+
+// ---- panels
+const flow=L=>`<ol class="flow">${L.map(([a,b])=>`<li><b>${a}</b>${esc(b)}</li>`).join('')}</ol>`,kv=L=>`<ul class="kv">${L.map(([a,b])=>`<li><b>${a}</b>${esc(b)}</li>`).join('')}</ul>`;
+const P={
+how:()=>`<h2>How it works</h2><p class="lead">One engine. Each client plugs in their own brain.</p><div class="time" role="img" aria-label="Your time: 8 percent setting up and 7 percent reviewing. The system does 85 percent."><span style="flex:13;background:var(--pink)">8%</span><span style="flex:74;background:var(--green);color:#fff">85%</span><span style="flex:13;background:var(--red)">7%</span></div><p style="margin-top:8px">You set up. It works. You review. These shares are the goal, not a measurement.</p><h3>The loop</h3>${flow([['Plant','One call and one board. You approve the plan once.'],['Plan','Rind picks one idea a week from three themes.'],['Make','Each module turns that idea into its own format.'],['Check','Nothing leaves with an unproven claim or a broken rule.'],['Send','Vine follows the schedule. That’s the spark.'],['Learn','Scale reads the results and changes next week’s plan.']])}<h3>What’s shared, what isn’t</h3>${kv([['Every client gets','Modules, schedule, checks and the report.'],['Only theirs','Voice, facts, accounts, look, results and lessons.']])}<h3>Reading a cell</h3>${kv([['White seeds','Pieces being made right now.'],['A burst','A piece just went out.'],['Red ring','It’s waiting for you.']])}`,
+brain:c=>`<h2>Brain</h2><p class="lead">What makes this client themselves. You fill it in once, and every module reads it first.</p>${kv([['Business',c.s],['Voice',c.voice],['Never',c.never],['Modules on',c.mods.map(m=>MOD[m].n).join(', ')],['Latest lesson',c.learned]])}<div class="you"><b>Your part</b><p>One call and one board at the start. After that, only when something about the business changes.</p></div>`,
+plan:c=>`<h2>Strategy</h2><p class="lead">This week’s idea: “${esc(c.idea)}”</p><h3>How it was chosen</h3>${flow([['Root','lists what buyers asked this month'],['Scale','marks which themes earned replies'],['Rind','picks one idea that fits both and breaks no rule']])}<h3>What it becomes</h3>${kv(c.mods.map(m=>[MOD[m].n,`${c.p.filter(p=>p.m===m&&p.e<7.5).length} this week`]))}<div class="you"><b>Your part</b><p>Approve the three themes once a quarter. The weekly idea runs without you.</p></div>`,
+report:c=>{const d=due().filter(x=>x.c===c).length;return`<h2>Report</h2><p class="lead">The only page you need to read.</p><div class="big"><p><b>${c.out}</b>sent</p><p><b>${c.p.filter(p=>state(p)==='make').length}</b>in progress</p><p><b>${d}</b>need you</p></div><h3>What it learned</h3><p>${esc(c.learned)}</p><h3>What changes next</h3><p>${c.mods.includes('social')?'Two more posts like that next week, and one fewer announcement.':'More of that next week.'}</p><div class="you"><b>Your part</b><p>Read this, say yes or change something. Ten minutes a week is the goal.</p></div>`},
+mod:(c,m)=>{const o=MOD[m],on=c.mods.includes(m);return`<h2>${o.n}</h2><p class="lead">${on?'Running on the schedule below.':'Switched off for this client.'}</p><h3>The logic</h3>${flow([['Takes in',o.takes],...o.does,['Sends to',o.sends]])}${kv([['Asks you',o.asks],['Learns',o.learns]])}<div class="act"><button class="${on?'alt':'go'}" data-tog="${m}">${on?'Switch it off':'Switch it on'}</button></div>`},
+piece:(c,p)=>{const s=state(p);return`<h2>${MOD[p.m].v}</h2><p class="lead">${WORD[s]}. Due ${['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'][Math.floor(p.e)%7]}, week ${p.e<7.5?1:2}.</p><h3>Why this exists</h3>${flow([['The idea',c.idea],...MOD[p.m].does,['Goes to',MOD[p.m].sends]])}${p.ask?`<div class="you"><b>${p.ok?'You approved this':'It needs your yes'}</b><p>${p.ok?'It goes out on time.':MOD[p.m].asks}</p></div>`:''}${p.ask&&!p.ok?'<div class="act"><button class="go" data-yes>Approve</button><button class="alt" data-no>Send it back</button></div>':''}`},
+inbox:()=>{const L=due();return`<h2>Needs you</h2><p class="lead">${L.length?'Everything else is running.':'Nothing right now. Everything is running.'}</p><div class="act" style="flex-direction:column;align-items:stretch">${L.map(x=>`<button class="alt" style="text-align:left" data-go="${x.i}|${x.p.id}">${esc(x.c.n)}: ${MOD[x.p.m].v.toLowerCase()}</button>`).join('')}</div>`},
+plant:()=>`<h2>Plant a client</h2><p class="lead">Name it, pick its modules, and it plugs into the same engine.</p><form style="margin-top:20px"><label for="cn">Client name</label><input type="text" id="cn" maxlength="24" required autocomplete="off" placeholder="Client name">${K.map(m=>`<label class="tick"><input type="checkbox" id="m-${m}" ${m==='video'?'':'checked'}>${MOD[m].n}</label>`).join('')}<div class="act"><button class="go">Plant it</button></div></form><h3>The real onboarding</h3>${flow([['One call','45 minutes about the business.'],['One board','Voice, facts, footage and things to never say.'],['Connect','The client signs in to their own accounts.'],['One yes','You approve three themes and the first week.']])}`};
+function show(k,p){open=k;piece=p||null;const c=C[cur],e=$('#panel');e.hidden=!k;if(k){e.innerHTML='<button class="x" aria-label="Close">×</button>'+(k==='piece'?P.piece(c,p):MOD[k]?P.mod(c,k):P[k](c));e.scrollTop=0}document.body.classList.toggle('open',!!k);marks()}
+function marks(){document.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-expanded',b.dataset.k===open))}
+function go(i){cur=i;show('');nodes();$('#gantt').hidden=$('#back').hidden=i<0;$('#log').hidden=i>=0;$('#ttl').textContent=i<0?'Content studio':C[i].n;if(i>=0)gantt()}
+const ND=[['plan','Strategy'],['blog','Blog'],['video','Video'],['report','Report'],['social','Social'],['mail','Newsletter'],['brain','Brain']];
+function nodes(){$('#nodes').innerHTML=cur<0?C.map((c,i)=>`<button class="cell" data-c="${i}"><b>${esc(c.n)}</b><span>${esc(c.s)}</span></button>`).join('')+'<button class="cell" data-plant><b>Plant a client</b></button>':ND.map(([k,n])=>`<button class="node" data-k="${k}" aria-expanded="false" ${MOD[k]&&!C[cur].mods.includes(k)?'style="opacity:.55"':''}>${n}${MOD[k]&&!C[cur].mods.includes(k)?'<small>Off</small>':''}</button>`).join('')}
+function gantt(){const c=C[cur],pc=x=>x/14*100+'%';$('.gi').innerHTML=`<div class="days">${[...DAY,...DAY].map(d=>`<span>${d}</span>`).join('')}</div>`+['idea',...K].map(m=>`<div class="row"><b>${m==='idea'?'Idea':MOD[m].n}</b>${m==='idea'?[0,7].map(s=>`<button class="bar ${now>s+.7?'sent':now>s?'make':'plan'}" data-k="plan" aria-label="Idea, week ${s?2:1}" style="left:${pc(s)};width:${pc(.7)}"><i></i></button>`).join(''):c.p.filter(p=>p.m===m).map(p=>`<button class="bar ${state(p)}" data-p="${p.id}" aria-label="${MOD[m].v}, ${WORD[state(p)]}" style="left:${pc(p.s)};width:${pc(Math.min(14,p.e)-p.s)}"><i></i></button>`).join('')}</div>`).join('')+'<div id="now"></div>';line()}
+function line(){const n=$('#now');if(n)n.style.left=`calc(96px + (100% - 96px)*${now/14})`}
+function count(){const n=due().length,b=$('#inbox'),t=n?`${n} need${n>1?'':'s'} you`:'Nothing needs you';if(b.textContent!==t){b.textContent=t;b.classList.toggle('hot',!!n)}}
+
+// ---- the world
+const cv=$('canvas'),g=cv.getContext('2d');let W=0,H=0,D=1,seeds=[],sp=[],txt=[];
+function size(){D=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*D;cv.height=H*D;seeds=Array.from({length:Math.round(W*H/9000)},()=>({x:Math.random()*W,y:Math.random()*H,z:.3+Math.random()**2,a:Math.random()*6.3}))}
+addEventListener('resize',size);size();
+const seed=(x,y,s,a,f)=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,-s);g.bezierCurveTo(s*.9,0,s*.6,s,0,s);g.bezierCurveTo(-s*.6,s,-s*.9,0,0,-s);g.fillStyle=f;g.fill();g.restore()};
+function blob(x,y,r,ph,w){const N=44;g.beginPath();for(let i=0;i<=N;i++){const a=i/N*6.2832,q=r*(1+w*(Math.sin(a*3+T*.9+ph)*.5+Math.sin(a*2-T*.7+ph*2)*.6+Math.sin(a*5+T*1.3)*.2));g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath()}
+function spot(i){const small=W<760;if(cur<0){const n=C.length+1,cols=small?2:Math.min(n,4),rows=Math.ceil(n/cols),k=i%cols,j=Math.floor(i/cols),cw=W/cols,ch=(H-150)/rows;const r=Math.min(cw*.31,ch*.3)*(i===C.length?.4:[1,.78,.88][i%3]);return{x:cw*(k+.5),y:85+ch*(j+.44)+(rows===1?(i%2?ch*.09:-ch*.05):0),r,a:1}}
+ const pw=open&&!small?440:0,gh=small?210:236;if(i===cur)return{x:(W-pw)/2,y:(H-gh+(small?96:66))/2,r:Math.min((W-pw)*.15,(H-gh-80)*.24),a:1};return{x:C[i]&&C[i].x<W/2?-200:W+200,y:H*.3,r:20,a:0}}
+function where(j,c){const a=-Math.PI/2+j/ND.length*6.2832,small=W<760,pw=open&&!small?440:0,gh=small?210:236;return[c.x+Math.cos(a)*Math.min((W-pw)*.36,430),c.y+Math.sin(a)*(H-gh-(small?150:140))*.44]}
+function burst(c,m){c.kick=1;const j=ND.findIndex(n=>n[0]===m),to=cur>=0&&C[cur]===c?where(j,c):null,a0=to?Math.atan2(to[1]-c.y,to[0]-c.x):-1.2+Math.random()*1.2,x=to?to[0]:c.x+Math.cos(a0)*c.r,y=to?to[1]:c.y+Math.sin(a0)*c.r;if(c.a<.4||calm)return;
+ for(let i=0;i<54;i++){const a=to?Math.random()*6.3:a0+(Math.random()-.5)*1.9,v=40+Math.random()*190;sp.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,d:.45+Math.random()*.6,f:['#9ae84f','#fff','#fcb7ce','#ff3363'][i%4],s:2+Math.random()*4})}
+ txt.push({x:x+Math.cos(a0)*34,y:y+Math.sin(a0)*34-14,t:MOD[m].v+' sent',l:1})}
+function send(c,p){p.sent=1;p.held=0;c.out++;burst(c,p.m);say(`${c.n}: ${MOD[p.m].v.toLowerCase()} sent. Sample data.`)}
+function cell(c){if(c.a<.02||c.r<2)return;const{x,y,r,ph}=c,w=.05+c.kick*.07,busy=c.p?c.p.filter(p=>state(p)==='make').length:0;g.save();g.globalAlpha=c.a;
+ const h=g.createRadialGradient(x,y,r*.7,x,y,r*2.1);h.addColorStop(0,`rgba(255,51,99,${.42+c.kick*.4})`);h.addColorStop(1,'rgba(255,51,99,0)');g.fillStyle=h;g.fillRect(x-r*2.1,y-r*2.1,r*4.2,r*4.2);
+ g.lineCap='round';for(let i=0;i<9;i++){const a=i/9*6.2832+ph*.2+Math.sin(T*.3)*.12,L=r*(.34+.16*Math.sin(i*2.1+ph)),s=Math.sin(T*1.1+i)*.3,e=[x+Math.cos(a+s)*(r+L),y+Math.sin(a+s)*(r+L)];g.beginPath();g.moveTo(x+Math.cos(a)*r*.9,y+Math.sin(a)*r*.9);g.quadraticCurveTo(x+Math.cos(a-s*.5)*(r+L*.5),y+Math.sin(a-s*.5)*(r+L*.5),...e);g.strokeStyle='#1f9f2c';g.lineWidth=Math.max(2,r*.055);g.stroke();g.beginPath();g.arc(...e,Math.max(2,r*.05),0,7);g.fillStyle='#9ae84f';g.fill()}
+ for(const[q,f]of[[1,'#1f9f2c'],[.92,'#9ae84f'],[.85,'#fdf1de'],[.77,'#ff3363']]){blob(x,y,r*q,ph,w);g.fillStyle=f;g.fill()}
+ const k=g.createRadialGradient(x-r*.25,y-r*.3,0,x,y,r*.75);k.addColorStop(0,'rgba(252,183,206,.75)');k.addColorStop(1,'rgba(252,183,206,0)');g.fillStyle=k;g.beginPath();g.arc(x,y,r*.7,0,7);g.fill();
+ const n=c.p?busy+3:1;for(let i=0;i<n;i++){const a=i/n*6.2832+T*.12+ph,q=r*(.42+.09*Math.sin(T*.6+i*2));seed(x+Math.cos(a)*q,y+Math.sin(a)*q,r*.085,a+Math.PI/2,i<busy||!c.p?'#fff':'rgba(43,7,19,.32)')}
+ if(c.p&&c.p.some(p=>p.held)){blob(x,y,r*(1.1+.03*Math.sin(T*3)),ph,w);g.strokeStyle='#ff3363';g.lineWidth=4;g.setLineDash([2,12]);g.stroke();g.setLineDash([])}g.restore()}
+const baby=mk('','','',[],{p:null}),ease=(c,t,q)=>{for(const k of['x','y','r','a'])c[k]+=(t[k]-c[k])*q};
+let tick=0;
+function frame(ts){const dt=Math.min(.05,(ts-last)/1000||0);last=ts;if(!calm)T+=dt;
+ if(!paused){const d=Math.floor(now*20);now+=dt/9;if(now>=14){now=0;C.forEach(c=>c.p.forEach(p=>{p.sent=p.held=0;p.ok=!p.ask}));if(cur>=0)gantt()}
+  let ch=0;for(const c of C)for(const p of c.p)if(!p.sent&&!p.held&&now>=p.e){if(p.ok)send(c,p);else p.held=1;ch=1}if(ch||Math.floor(now*4)!==tick){tick=Math.floor(now*4);if(cur>=0&&!$('#gantt').contains(document.activeElement))gantt()}if(d!==Math.floor(now*20))line();count()}
+ g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,W,H);for(const s of seeds){if(!calm)s.y=(s.y+s.z*dt*7)%(H+10);seed(s.x,s.y,1.4+s.z*4,s.a+T*.05*s.z,`rgba(255,255,255,${.18+s.z*.5})`)}
+ const q=calm?1:1-Math.exp(-dt*5);C.forEach((c,i)=>{const t=spot(i);if(!c.r&&t.a){Object.assign(c,t,{r:1})}ease(c,{...t,y:t.y+(calm?0:Math.sin(T*.6+c.ph)*6)},q);c.kick*=Math.exp(-dt*2.2)});const bt=spot(C.length);if(!baby.r)Object.assign(baby,bt);ease(baby,bt,q);
+ const B=$('#nodes').children;if(cur>=0){const c=C[cur];ND.forEach(([k],j)=>{const[x,y]=where(j,c),on=!MOD[k]||c.mods.includes(k),m=Math.sin(T*.9+j)*26;g.beginPath();g.moveTo(c.x,c.y);g.quadraticCurveTo((c.x+x)/2+m,(c.y+y)/2-m,x,y);g.strokeStyle=on?'#1f9f2c':'rgba(252,183,206,.25)';g.lineWidth=6;g.lineCap='round';g.stroke();if(on&&!calm){const u=(T*.35+j*.37)%1;const v=1-u;g.beginPath();g.arc(v*v*c.x+2*v*u*((c.x+x)/2+m)+u*u*x,v*v*c.y+2*v*u*((c.y+y)/2-m)+u*u*y,5,0,7);g.fillStyle='#9ae84f';g.fill()}const b=B[j];if(b){const bw=b.offsetWidth/2+8;b.style.transform=`translate(${Math.max(bw,Math.min(W-bw,x))}px,${y}px) translate(-50%,-50%)`}})}
+ C.forEach(cell);cell(baby);
+ if(cur<0)[...C,baby].forEach((c,i)=>{const b=B[i];if(!b)return;const t=spot(i),w=Math.max(150,t.r*2.5);b.style.width=w+'px';b.style.height=t.r*3+70+'px';b.style.transform=`translate(${c.x-w/2}px,${c.y-t.r*1.3}px)`});
+ sp=sp.filter(s=>(s.l-=dt/s.d)>0);for(const s of sp){s.x+=s.vx*dt;s.y+=s.vy*dt;s.vx*=.97;s.vy*=.97;g.globalAlpha=s.l;seed(s.x,s.y,s.s*(.6+s.l),Math.atan2(s.vy,s.vx)-Math.PI/2,s.f)}
+ txt=txt.filter(t=>(t.l-=dt/2.2)>0);g.font='600 17px Gabarito, sans-serif';g.textAlign='center';for(const t of txt){t.y-=dt*12;g.globalAlpha=Math.min(1,t.l*2);g.fillStyle='#fff';g.fillText(t.t,Math.max(60,Math.min(W-60,t.x)),t.y)}g.globalAlpha=1;requestAnimationFrame(frame)}
+
+// ---- clicks
+const setPause=()=>{$('#pause').textContent=paused?'Play':'Pause';$('#pause').setAttribute('aria-pressed',paused)};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=C[cur];
+ if(b.id==='back')go(-1);else if(b.id==='how')show(open==='how'?'':'how');else if(b.id==='inbox')show('inbox');else if(b.id==='pause'){paused=!paused;setPause()}
+ else if(b.className==='x')show('');else if(d.c)go(+d.c);else if('plant'in d){show('plant');$('#cn').focus()}else if(d.k)show(d.k===open?'':d.k);
+ else if(d.p)show('piece',c.p.find(p=>p.id===d.p));else if(d.go){const[i,id]=d.go.split('|');go(+i);show('piece',C[i].p.find(p=>p.id===id))}
+ else if(d.tog){c.mods=c.mods.includes(d.tog)?c.mods.filter(m=>m!==d.tog):[...c.mods,d.tog];const old=c.p;build(c,cur);c.p=c.p.map(p=>old.find(o=>o.id===p.id)||(p.e<now?{...p,sent:1}:p));nodes();gantt();show(d.tog)}
+ else if('yes'in d){piece.ok=true;if(piece.held)send(c,piece);gantt();count();show('piece',piece)}
+ else if('no'in d){const p=piece;p.held=0;p.s=now;p.e=Math.min(13.9,now+1.2);gantt();count();show('piece',p)}});
+document.addEventListener('submit',e=>{e.preventDefault();const n=$('#cn').value.trim(),m=K.filter(k=>$('#m-'+k).checked);if(!n)return;const c=mk(n,'New client','Say the thing your best customer already tells friends',m.length?m:['social'],{learned:'Nothing yet. It has only just been planted.',x:baby.x,y:baby.y,r:baby.r,a:1});build(c,C.length);c.p.forEach(p=>{if(p.e<now)p.sent=1});C.push(c);go(C.length-1);show('brain')});
+addEventListener('keydown',e=>{if(e.key==='Escape')open?show(''):cur>=0&&go(-1)});
+C.forEach(c=>c.p.forEach(p=>{if(p.e<now&&p.ok){p.sent=1;c.out++}}));
+const start=d=>{(d?.add||[]).forEach(a=>{const c=mk(...a);build(c,C.length);C.push(c)});go(C[d?.cur]?d.cur:-1);setPause();count();requestAnimationFrame(frame)};
+window.claude?.hot?.snapshot?.(()=>({cur,add:C.slice(3).map(c=>[c.n,c.s,c.idea,c.mods])}));
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+}</script></body></html>

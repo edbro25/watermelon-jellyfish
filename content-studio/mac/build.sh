@@ -8,7 +8,7 @@ A="../dist/Watermelon Jellyfish.app/Contents"; T=$(mktemp -d); mkdir -p "$T/i.ic
 swift render.swift icon.svg "$T/i.iconset"
 iconutil -c icns "$T/i.iconset" -o "$A/Resources/icon.icns"
 cp ../dist/studio.html "$A/Resources/studio.html"
-swiftc -O -target "$(uname -m)-apple-macos13.0" main.swift -o "$A/MacOS/Watermelon Jellyfish"
+swiftc -O -target "$(uname -m)-apple-macos13.0" main.swift connect.swift -o "$A/MacOS/Watermelon Jellyfish"
 cat > "$A/Info.plist" <<'P'
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

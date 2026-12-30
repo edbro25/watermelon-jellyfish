@@ -4,14 +4,17 @@
 import AppKit
 import WebKit
 
-final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate {
+@MainActor final class App: NSObject, NSApplicationDelegate, WKNavigationDelegate, WKUIDelegate {
   var window: NSWindow!, web: WKWebView!
+  let connect = Connect()
   let live = URL(fileURLWithPath: NSHomeDirectory() + "/Projects/watermelon jellyfish/content-studio/dist/studio.html")
   var page: URL { FileManager.default.isReadableFile(atPath: live.path) ? live : Bundle.main.url(forResource: "studio", withExtension: "html")! }
 
   func applicationDidFinishLaunching(_ n: Notification) {
     let dark = NSColor(red: 12/255, green: 3/255, blue: 6/255, alpha: 1)
-    web = WKWebView(frame: .zero)
+    let conf = WKWebViewConfiguration()
+    conf.userContentController.addScriptMessageHandler(connect, contentWorld: .page, name: "wj")
+    web = WKWebView(frame: .zero, configuration: conf)
     web.navigationDelegate = self; web.uiDelegate = self
     web.underPageBackgroundColor = dark
     window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: 1440, height: 900), styleMask: [.titled, .closable, .miniaturizable, .resizable], backing: .buffered, defer: false)
@@ -55,7 +58,7 @@ func menu(_ title: String, _ items: [(String, Selector, String)]) -> NSMenuItem 
   for (t, s, k) in items { m.addItem(withTitle: t, action: s, keyEquivalent: k) }
   top.submenu = m; return top
 }
-let app = NSApplication.shared, delegate = App(), bar = NSMenu()
+let app = NSApplication.shared, delegate = MainActor.assumeIsolated { App() }, bar = NSMenu()
 bar.addItem(menu("Watermelon Jellyfish", [("About Watermelon Jellyfish", #selector(NSApplication.orderFrontStandardAboutPanel(_:)), ""), ("Hide Watermelon Jellyfish", #selector(NSApplication.hide(_:)), "h"), ("Quit Watermelon Jellyfish", #selector(NSApplication.terminate(_:)), "q")]))
 bar.addItem(menu("Edit", [("Cut", #selector(NSText.cut(_:)), "x"), ("Copy", #selector(NSText.copy(_:)), "c"), ("Paste", #selector(NSText.paste(_:)), "v"), ("Select All", #selector(NSText.selectAll(_:)), "a")]))
 bar.addItem(menu("View", [("Reload", #selector(App.reload(_:)), "r"), ("Enter Full Screen", #selector(NSWindow.toggleFullScreen(_:)), "f")]))
